@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StructuraPro — Blog Génie Civil</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --col-bg:       #ffffff;
+      --col-surface:  #f5f5f5;
+      --col-border:   #E0E0E0;
+      --col-accent:   #E8A838;   /* acier doré — béton + lumière */
+      --col-accent2:  #4A90D9;   /* bleu technique */
+      --col-text:     #1A1A2E;
+      --col-muted:    #555555;
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'Inter', sans-serif;
+      --radius:       8px;
+      --transition:   0.25s ease;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--col-bg);
+      color: var(--col-text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13,17,23,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--col-border);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-logo span {
+      color: var(--col-accent);
+    }
+
+    .nav-logo::before {
+      content: "▲";
+      color: var(--col-accent);
+      font-size: 0.9rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--col-muted);
+      letter-spacing: 0.02em;
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--col-accent);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--col-text); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-cta {
+      background: var(--col-accent);
+      color: #0D1117 !important;
+      padding: 7px 18px;
+      border-radius: var(--radius);
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      transition: opacity var(--transition) !important;
+    }
+
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { opacity: 0.85; color: #0D1117 !important; }
+
+    /* ── HERO ── */
+    #accueil {
+      min-height: 100vh;
+      padding: 120px 5% 80px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Grille de fond style plan technique */
+    #accueil::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--col-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--col-border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.4;
+    }
+
+    #accueil::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 200px;
+      background: linear-gradient(to top, var(--col-bg), transparent);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--col-accent);
+      margin-bottom: 24px;
+      border: 1px solid rgba(232,168,56,0.3);
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      max-width: 750px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--col-accent);
+      position: relative;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--col-muted);
+      max-width: 520px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--col-accent);
+      color: #0D1117;
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 0 0 0 rgba(232,168,56,0);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(232,168,56,0.25);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--col-border);
+      color: var(--col-muted);
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      font-weight: 500;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--col-accent);
+      color: var(--col-text);
+    }
+
+    /* Stats rapides dans le hero */
+    .hero-stats {
+      margin-top: 64px;
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--col-accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--col-muted);
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── SECTIONS PLACEHOLDER ── */
+    .section {
+      padding: 80px 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--col-accent2);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      color: var(--col-muted);
+      max-width: 540px;
+      margin-bottom: 48px;
+      line-height: 1.7;
+    }
+
+    .coming-soon {
+      border: 1px dashed var(--col-border);
+      border-radius: var(--radius);
+      padding: 48px;
+      text-align: center;
+      color: var(--col-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ── ARTICLES ── */
+    .articles-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .articles-header .left { flex: 1; }
+
+    .view-all {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--col-accent);
+      border: 1px solid rgba(232,168,56,0.35);
+      padding: 8px 20px;
+      border-radius: 20px;
+      transition: background var(--transition), color var(--transition);
+      white-space: nowrap;
+    }
+    .view-all:hover {
+      background: var(--col-accent);
+      color: #0D1117;
+    }
+
+    /* Filtres catégories */
+    .cat-filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .cat-btn {
+      background: none;
+      border: 1px solid var(--col-border);
+      color: var(--col-muted);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: all var(--transition);
+    }
+
+    .cat-btn:hover,
+    .cat-btn.active {
+      border-color: var(--col-accent);
+      color: var(--col-accent);
+      background: rgba(232,168,56,0.08);
+    }
+
+    /* Grille articles */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    /* Carte article */
+    .card {
+      background: var(--col-surface);
+      border: 1px solid var(--col-border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(232,168,56,0.4);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    }
+
+    /* Bandeau coloré en haut de carte */
+    .card-banner {
+      height: 6px;
+      width: 100%;
+    }
+
+    .card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-cat {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .card-date {
+      font-size: 0.75rem;
+      color: var(--col-muted);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 10px;
+      color: var(--col-text);
+    }
+
+    .card-excerpt {
+      font-size: 0.85rem;
+      color: var(--col-muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--col-border);
+    }
+
+    .card-read {
+      font-size: 0.75rem;
+      color: var(--col-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--col-accent);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: gap var(--transition);
+    }
+
+    .card:hover .card-link { gap: 8px; }
+
+    /* Carte mise en avant (featured) */
+    .card.featured {
+      grid-column: 1 / -1;
+      flex-direction: row;
+    }
+
+    .card.featured .card-banner {
+      width: 6px;
+      height: auto;
+    }
+
+    .card.featured .card-body {
+      padding: 32px;
+    }
+
+    .card.featured .card-title {
+      font-size: 1.4rem;
+    }
+
+    @media (max-width: 700px) {
+      .articles-grid { grid-template-columns: 1fr; }
+      .card.featured { flex-direction: column; }
+      .card.featured .card-banner { width: 100%; height: 6px; }
+    }
+
+    /* ── CALCULATEURS ── */
+    .calc-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .calc-tab {
+      background: none;
+      border: 1px solid var(--col-border);
+      color: var(--col-muted);
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: all var(--transition);
+    }
+    .calc-tab:hover, .calc-tab.active {
+      background: var(--col-accent2);
+      border-color: var(--col-accent2);
+      color: #fff;
+    }
+    .calc-panel { display: none; }
+    .calc-panel.active { display: block; }
+
+    .calc-box {
+      background: var(--col-bg);
+      border: 1px solid var(--col-border);
+      border-radius: 12px;
+      padding: 32px;
+      max-width: 640px;
+    }
+    .calc-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .calc-box p.calc-desc {
+      font-size: 0.85rem;
+      color: var(--col-muted);
+      margin-bottom: 24px;
+    }
+    .calc-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .calc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .calc-field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--col-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .calc-field input, .calc-field select {
+      background: var(--col-surface);
+      border: 1px solid var(--col-border);
+      border-radius: 6px;
+      color: var(--col-text);
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-family: var(--font-body);
+      transition: border-color var(--transition);
+      width: 100%;
+    }
+    .calc-field input:focus, .calc-field select:focus {
+      outline: none;
+      border-color: var(--col-accent2);
+    }
+    .calc-btn {
+      background: var(--col-accent2);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: opacity var(--transition);
+    }
+    .calc-btn:hover { opacity: 0.85; }
+    .calc-result {
+      margin-top: 20px;
+      background: rgba(74,144,217,0.1);
+      border: 1px solid rgba(74,144,217,0.3);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 0.95rem;
+      display: none;
+    }
+    .calc-result.show { display: block; }
+    .calc-result strong { color: var(--col-accent); font-size: 1.2rem; }
+
+    @media (max-width: 540px) {
+      .calc-fields { grid-template-columns: 1fr; }
+    }
+
+    /* ── À PROPOS ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .about-avatar {
+      aspect-ratio: 1;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--col-surface), var(--col-border));
+      border: 1px solid var(--col-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-avatar::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--col-accent), var(--col-accent2));
+    }
+    .about-avatar-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--col-text);
+    }
+    .about-avatar-role {
+      font-size: 0.75rem;
+      color: var(--col-accent);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .about-text h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .about-text p {
+      color: var(--col-muted);
+      line-height: 1.8;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .skill-tag {
+      background: var(--col-surface);
+      border: 1px solid var(--col-border);
+      color: var(--col-muted);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .skill-tag:hover {
+      border-color: var(--col-accent);
+      color: var(--col-accent);
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .about-stat {
+      background: var(--col-bg);
+      border: 1px solid var(--col-border);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+    .about-stat-num {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--col-accent);
+      display: block;
+    }
+    .about-stat-label {
+      font-size: 0.72rem;
+      color: var(--col-muted);
+      margin-top: 4px;
+      display: block;
+    }
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-avatar { max-width: 220px; margin: 0 auto; }
+      .about-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .contact-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .contact-info p {
+      color: var(--col-muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .contact-link-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--col-bg);
+      border: 1px solid var(--col-border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--col-muted);
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .contact-link-item:hover {
+      border-color: var(--col-accent);
+      color: var(--col-text);
+    }
+    .contact-link-item span:first-child { font-size: 1.1rem; }
+
+    /* Formulaire */
+    .contact-form {
+      background: var(--col-bg);
+      border: 1px solid var(--col-border);
+      border-radius: 12px;
+      padding: 32px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--col-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--col-surface);
+      border: 1px solid var(--col-border);
+      border-radius: 6px;
+      color: var(--col-text);
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      font-family: var(--font-body);
+      transition: border-color var(--transition);
+      resize: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--col-accent);
+    }
+    .form-group textarea { min-height: 120px; }
+    .form-submit {
+      background: var(--col-accent);
+      color: #0D1117;
+      border: none;
+      width: 100%;
+      padding: 13px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: var(--font-body);
+      cursor: pointer;
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .form-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 24px;
+      color: #34C98A;
+      font-weight: 600;
+    }
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--col-border);
+      padding: 48px 5% 32px;
+      color: var(--col-muted);
+      font-size: 0.8rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand .nav-logo { font-size: 1.1rem; margin-bottom: 12px; }
+    .footer-brand p { font-size: 0.82rem; line-height: 1.7; max-width: 240px; }
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--col-text);
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col ul a { font-size: 0.82rem; color: var(--col-muted); transition: color var(--transition); }
+    .footer-col ul a:hover { color: var(--col-accent); }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--col-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer strong { color: var(--col-accent); }
+    @media (max-width: 768px) {
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+
+/* -- GALERIE -- */
+.gallery-filters { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:36px; }
+.gal-btn {
+background:none; border:1px solid var(--col-border); color:var(--col-muted);
+padding:7px 20px; border-radius:20px; font-size:0.82rem; font-weight:500;
+cursor:pointer; font-family:var(--font-body); transition:all var(--transition);
+}
+.gal-btn:hover, .gal-btn.active {
+border-color:var(--col-accent); color:var(--col-accent);
+background:rgba(232,168,56,0.08);
+}
+.gallery-grid {
+display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px;
+}
+.gal-item {
+border-radius:10px; overflow:hidden; border:1px solid var(--col-border);
+background:var(--col-surface); cursor:pointer; position:relative;
+transition:transform var(--transition), border-color var(--transition),
+box-shadow var(--transition);
+}
+.gal-item:hover {
+transform:translateY(-4px); border-color:rgba(232,168,56,0.4);
+box-shadow:0 12px 32px rgba(0,0,0,0.35);
+}
+.gal-thumb { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+.gal-placeholder {
+width:100%; aspect-ratio:4/3; display:flex; flex-direction:column;
+align-items:center; justify-content:center; gap:10px;
+background:linear-gradient(135deg,var(--col-surface),var(--col-border));
+position:relative; overflow:hidden;
+}
+.gal-placeholder::after {
+content:''; position:absolute; inset:0;
+background-image:linear-gradient(var(--col-border) 1px,transparent 1px),
+linear-gradient(90deg,var(--col-border) 1px,transparent 1px);
+background-size:24px 24px; opacity:0.5;
+}
+.gal-placeholder-icon { position:relative; z-index:1; font-size:2.8rem; }
+.gal-overlay {
+position:absolute; inset:0; background:rgba(13,17,23,0.7);
+display:flex; align-items:center; justify-content:center;
+opacity:0; transition:opacity var(--transition); font-size:1.8rem;
+}
+.gal-item:hover .gal-overlay { opacity:1; }
+.gal-info { padding:14px 16px; }
+.gal-cat-badge {
+font-size:0.68rem; font-weight:700; letter-spacing:0.1em;
+text-transform:uppercase; padding:2px 9px; border-radius:4px;
+margin-bottom:6px; display:inline-block;
+}
+.gal-title { font-family:var(--font-display); font-size:0.92rem;
+font-weight:700; margin-bottom:4px; color:var(--col-text); }
+.gal-desc { font-size:0.75rem; color:var(--col-muted); }
+.gal-upload-zone {
+border:2px dashed var(--col-border); border-radius:10px; padding:32px;
+display:flex; flex-direction:column; align-items:center;
+justify-content:center; gap:8px; aspect-ratio:4/3;
+cursor:pointer; transition:border-color var(--transition),background var(--transition);
+}
+.gal-upload-zone:hover {
+border-color:var(--col-accent); background:rgba(232,168,56,0.04);
+color:var(--col-accent);
+}
+.lightbox {
+position:fixed; inset:0; background:rgba(0,0,0,0.92);
+z-index:999; display:none; align-items:center;
+justify-content:center; padding:20px;
+}
+.lightbox.open { display:flex; }
+.lightbox-inner { max-width:900px; width:100%; position:relative; }
+.lightbox-close {
+position:absolute; top:-40px; right:0; background:none; border:none;
+color:#fff; font-size:1.5rem; cursor:pointer; opacity:0.7;
+transition:opacity var(--transition);
+}
+.lightbox-close:hover { opacity:1; }
+.lightbox-caption { text-align:center; margin-top:16px;
+color:var(--col-muted); font-size:0.88rem; }
+.lightbox-caption strong { color:var(--col-text); }
+    /* ── RESPONSIVE GLOBAL ── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero-stats { gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">GC BY Aïmane </div>
+      <ul class="nav-links">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="accueil">
+    <div class="hero-content">
+      <div class="hero-eyebrow">✦ Génie Civil ; Structures</div>
+      <h1 class="hero-title">
+        L'ingénierie,<br />
+        expliquée avec <em>précision</em>
+      </h1>
+      <p class="hero-sub">
+        Techniques de construction, calculs de structures, normes et innovations — 
+        des ressources techniques rédigées par un ingénieur, pour les ingénieurs.
+      </p>
+      <div class="hero-actions">
+        <a href="#articles" class="btn-primary">Lire les articles →</a>
+        <a href="#calculateurs" class="btn-secondary">⚙ Calculateurs</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">40+</span>
+          <span class="stat-label">Articles techniques</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">8</span>
+          <span class="stat-label"> ....</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">4 ans</span>
+          <span class="stat-label">D'expérience terrain</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLES -->
+  <section id="articles" style="padding: 80px 5%;">
+    <div style="max-width:1200px; margin:0 auto;">
+
+      <div class="articles-header">
+        <div class="left">
+          <span class="section-tag">Publications</span>
+          <h2 class="section-title">Articles  Tutoriels</h2>
+          <p class="section-desc">Béton armé, fondations, topographie.</p>
+        </div>
+        <a href="#" class="view-all">Tous les articles →</a>
+      </div>
+
+      <!-- Filtres -->
+      <div class="cat-filters">
+        <button class="cat-btn active" onclick="filterCards('tous', this)">Tous</button>
+        <button class="cat-btn" onclick="filterCards('structures', this)">Structures</button>
+        <button class="cat-btn" onclick="filterCards('fondations', this)">Fondations</button>
+        <button class="cat-btn" onclick="filterCards('materiaux', this)">RDM(resistance des materiaux)</button>
+        <button class="cat-btn" onclick="filterCards('normes', this)">Normes </button>
+        <button class="cat-btn" onclick="filterCards('topographie', this)">Topographie</button>
+      </div>
+
+      <!-- Grille -->
+      <div class="articles-grid" id="articlesGrid">
+
+        <!-- Article featured -->
+        <article class="card featured" data-cat="structures">
+          <div class="card-banner" style="background: linear-gradient(135deg, #E8A838, #F5C842);"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" style="background:rgba(232,168,56,0.15); color:#E8A838;">Structures</span>
+              <span class="card-date">24 juin 2026</span>
+            </div>
+            <h3 class="card-title">Dimensionnement d'une poutre en béton armé : méthode complète </h3>
+            <p class="card-excerpt">De la détermination des charges jusqu'au ferraillage final — un guide pas à pas pour dimensionner une poutre rectangulaire en BA en respectant les exigences de l'EC2, avec exemples numériques détaillés.</p>
+            <div class="card-footer">
+              <span class="card-read">⏱ 15 min de lecture</span>
+              <a href="#" class="card-link">Lire l'article →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 2 -->
+        <article class="card" data-cat="fondations">
+          <div class="card-banner" style="background: linear-gradient(135deg, #4A90D9, #6AAFF0);"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" style="background:rgba(74,144,217,0.15); color:#4A90D9;">Fondations</span>
+              <span class="card-date">5 juin 2026</span>
+            </div>
+            <h3 class="card-title">Fondations superficielles vs profondes : quand choisir quoi ?</h3>
+            <p class="card-excerpt">Critères géotechniques, capacité portante du sol et choix du type de fondation adapté à chaque contexte de construction.</p>
+            <div class="card-footer">
+              <span class="card-read">⏱ 8 min</span>
+              <a href="#" class="card-link">Lire →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 3 -->
+        <article class="card" data-cat="materiaux">
+          <div class="card-banner" style="background: linear-gradient(135deg, #34C98A, #50E5A5);"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" style="background:rgba(52,201,138,0.15); color:#34C98A;">Matériaux</span>
+              <span class="card-date">28 mai 2026</span>
+            </div>
+            <h3 class="card-title">Le béton : composition, résistances et classes d'exposition</h3>
+            <p class="card-excerpt">Comprendre les classes de résistance  pour choisir le bon béton.</p>
+            <div class="card-footer">
+              <span class="card-read">⏱ 6 min</span>
+              <a href="#" class="card-link">Lire →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 4 -->
+        <article class="card" data-cat="norme">
+          <div class="card-banner" style="background: linear-gradient(135deg, #E05A5A, #F07070);"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" style="background:rgba(224,90,90,0.15); color:#E05A5A;">Normes </span>
+              <span class="card-date">24 Juin 2026</span>
+            </div>
+            <h3 class="card-title">Introduction : structure, hiérarchie et utilisation pratique</h3>
+          
+            <div class="card-footer">
+              <span class="card-read">⏱ 10 min</span>
+              <a href="#" class="card-link">Lire →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 5 -->
+        <article class="card" data-cat="topographie">
+          <div class="card-banner" style="background: linear-gradient(135deg, #A05CDB, #C07CF0);"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" style="background:rgba(160,92,219,0.15); color:#A05CDB;">Topographie</span>
+              <span class="card-date">23 juin 2026</span>
+            </div>
+            <h3 class="card-title">Lever topographique : méthodes et instruments pour le chantier</h3>
+            <p class="card-excerpt">Station totale, niveau optique, GPS RTK — comparatif des méthodes de levé et conseils pour choisir selon le type de chantier.</p>
+            <div class="card-footer">
+              <span class="card-read">⏱ 7 min</span>
+              <a href="#" class="card-link">Lire →</a>
+            </div>
+          </div>
+        </article>
+
+      </div><!-- /articles-grid -->
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section id="apropos" style="padding: 80px 5%;">
+    <div style="max-width:1200px; margin:0 auto;">
+      <span class="section-tag">L'ingénieur</span>
+      <h2 class="section-title">À propos</h2>
+      <p class="section-desc">Le parcours et la vision derrière GC BY Aïmane.</p>
+
+      <div class="about-grid">
+        <div>
+          <div class="about-avatar">
+            👷
+            <span class="about-avatar-name">Aïmane BIO SEKO</span>
+            <span class="about-avatar-role">Génie Civil</span>
+          </div>
+        </div>
+        <div class="about-text">
+          <h3>Partager l'ingénierie avec rigueur</h3>
+          <p>
+            Etudiant en fin de formation en génie civil 
+            
+          </p>
+          <p>
+            Offrir des formations CAO/DAO génie
+          </p>
+          <p>
+            Aider, asssister et collaborer dans touts ce qui concerne le Génie Civil
+          </p>
+
+          <div class="skills-list">
+            <span class="skill-tag">RDM</span>
+            <span class="skill-tag">MECANIQUES DES SOLS</span>
+            <span class="skill-tag">MECANIQUES DES MILIEUX CONTINUS</span>
+            <span class="skill-tag">FONDATIONS</span>
+            
+          </div>
+
+          <div class="about-stats">
+            <div class="about-stat">
+              <span class="about-stat-num">4+</span>
+              <span class="about-stat-label">Années d'expérience</span>
+            </div>
+            <div class="about-stat">
+              <span class="about-stat-num">experiences nombre</span>
+              <span class="about-stat-label">de prjets</span>
+            </div>
+            <div class="about-stat">
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- GALERIE -->
+<section id='galerie' style='padding:80px 5%; background:var(--col-surface);'>
+<div style='max-width:1200px; margin:0 auto;'>
+<span class='section-tag'>Portfolio visuel</span>
+<h2 class='section-title'>Galerie de projets</h2>
+<p class='section-desc'>Plans, chantiers et conceptions.</p>
+<div class='gallery-filters'>
+<button class='gal-btn active' onclick="filterGallery('tous',this)">Tous</button>
+<button class='gal-btn' onclick="filterGallery('plans',this)">Plans</button>
+<button class='gal-btn' onclick="filterGallery('chantiers',this)">Chantiers</button>
+<button class='gal-btn' onclick="filterGallery('conceptions',this)">Conceptions</button>
+</div>
+<div class='gallery-grid' id='galleryGrid'>
+<!-- Carte Plans -->
+<div class='gal-item' data-gcat='plans'
+onclick="openLightbox('Plan fondation R+3','Semelles filantes C25/30')">
+<div class='gal-placeholder'>
+<span class='gal-placeholder-icon'>■</span>
+</div>
+<div class='gal-overlay'>■</div>
+<div class='gal-info'>
+<span class='gal-cat-badge'
+style='background:rgba(74,144,217,0.15);color:#4A90D9;'>Plans</span>
+<div class='gal-title'>Quelques conceptions de plans</div>
+<div class='gal-desc'>plant d'un pont</div>
+</div>
+</div>
+<!-- Carte Chantiers -->
+<div class='gal-item' data-gcat='chantiers'
+onclick="openLightbox('Coulage dalle','Chantier 2025')">
+<div class='gal-placeholder'>
+<span class='gal-placeholder-icon'>■■</span>
+</div>
+<div class='gal-overlay'>■</div>
+<div class='gal-info'>
+<span class='gal-cat-badge'
+style='background:rgba(232,168,56,0.15);color:#E8A838;'>DISIGNE</span>
+<div class='gal-title'>CONCEPTION</div>
+<div class='gal-desc'>Chantier residentiel</div>
+</div>
+</div>
+<!-- Pour ajouter une VRAIE photo, utilisez ce modele : -->
+<!--
+<div class='gal-item' data-gcat='plans'>
+<img src='images/votre-photo.jpg' class='gal-thumb' alt='Titre' />
+<div class='gal-overlay'>■</div>
+<div class='gal-info'>
+<span class='gal-cat-badge'
+style='background:rgba(74,144,217,0.15);color:#4A90D9;'>Plans</span>
+<div class='gal-title'>Titre de votre photo</div>
+<div class='gal-desc'>Description</div>
+</div>
+</div>
+-->
+<!-- Zone ajout photo -->
+<div class='gal-upload-zone'
+onclick="document.getElementById('photoInput').click()">
+<span style='font-size:2rem;'>■</span>
+<strong>Ajouter une photo</strong>
+<span style='font-size:0.75rem;'>Clique pour selectionner</span>
+<input type='file' id='photoInput' accept='image/*'
+style='display:none' onchange='addPhoto(event)' />
+</div>
+</div>
+</div>
+</section>
+<!-- LIGHTBOX -->
+<div class='lightbox' id='lightbox' onclick='closeLightbox(event)'>
+<div class='lightbox-inner'>
+<button class='lightbox-close' onclick='closeLightbox()'>X Fermer</button>
+<div id='lightbox-content'
+style='text-align:center;font-size:6rem;padding:40px;
+background:var(--col-surface);border-radius:10px;'>
+</div>
+<div class='lightbox-caption'>
+<strong id='lb-title'></strong><br>
+<span id='lb-desc'></span>
+</div>
+</div>
+</div>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding: 80px 5%; background: var(--col-surface);">
+    <div style="max-width:1200px; margin:0 auto;">
+      <span class="section-tag">Collaboration</span>
+      <h2 class="section-title">Contact</h2>
+      <p class="section-desc">Un projet, une question technique ou une proposition de collaboration ? Je vous réponds sous 48h.</p>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Travaillons ensemble</h3>
+          <p>Que vous soyez étudiant, ingénieur, n'hésitez pas à me contacter pour toute question ou collaboration.</p>
+          <div class="contact-links">
+            <div class="contact-link-item">
+              <span>📧</span>
+              <span>ton address email</span>
+            </div>
+            <div class="contact-link-item">
+              <span>📍</span>
+              <span>Cotonou, Bénin</span>
+          
+            <div class="contact-link-item">
+              <span>🕐</span>
+              <span>Disponible Lun–Ven, 8h–18h</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <div id="form-fields">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Prénom</label>
+                <input type="text" id="f-prenom" placeholder="Jean" />
+              </div>
+              <div class="form-group">
+                <label>Nom</label>
+                <input type="text" id="f-nom" placeholder="Dupont" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="f-email" placeholder="jean@exemple.com" />
+            </div>
+            <div class="form-group">
+              <label>Sujet</label>
+              <select id="f-sujet">
+                <option value="">Choisir un sujet…</option>
+                <option>Question technique</option>
+                <option>Proposition de collaboration</option>
+                <option>Demande de consultation</option>
+                <option>Suggestion d'article</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea id="f-message" placeholder="Décrivez votre demande en détail…"></textarea>
+            </div>
+            <button class="form-submit" onclick="submitForm()">Envoyer le message →</button>
+          </div>
+          <div class="form-success" id="form-success">
+            ✅ Message envoyé avec succès !<br>
+            <span style="font-size:0.85rem; color:var(--col-muted); font-weight:400;">Je vous répondrai dans les 48h.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo">GC BY Aïmane </div>
+        <p>Page dédié au génie civil — structures, matériaux, normes  pour les ingénieurs.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#articles">Articles</a></li>
+          <li><a href="#apropos">À propos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Catégories</h4>
+        <ul>
+          <li><a href="#">Structures</a></li>
+          <li><a href="#">Fondations</a></li>
+          <li><a href="#">Matériaux</a></li>
+          <li><a href="#">Normes </a></li>
+          <li><a href="#">Topographie</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="#">//</a></li>
+          <li><a href="#">//</a></li>
+          <li><a href="#">//</a></li>
+          <li><a href="#">//</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <strong>GC BY Aïmane </strong> — Site Génie Civil. Construit avec précision.</p>
+      <p style="color:var(--col-border);">Fait avec ❤️ pour les ingénieurs</p>
+    </div>
+  </footer>
+
+  <script>
+    function filterGallery(cat, btn) {
+document.querySelectorAll('.gal-btn')
+.forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('#galleryGrid .gal-item').forEach(item => {
+const show = cat === 'tous' || item.dataset.gcat === cat;
+item.style.display = show ? 'block' : 'none';
+});
+}
+    function openLightbox(title, desc) {
+document.getElementById('lightbox-content').textContent = '';
+document.getElementById('lb-title').textContent = title;
+document.getElementById('lb-desc').textContent = desc;
+document.getElementById('lightbox').classList.add('open');
+}
+    function closeLightbox(e) {
+if (!e || e.target === document.getElementById('lightbox')
+|| e.currentTarget.tagName === 'BUTTON') {
+document.getElementById('lightbox').classList.remove('open');
+}
+}
+    function addPhoto(event) {
+const file = event.target.files[0];
+if (!file) return;
+const url = URL.createObjectURL(file);
+const name = file.name.replace(/\.[^.]+$/, '');
+const grid = document.getElementById('galleryGrid');
+const zone = grid.lastElementChild;
+const div = document.createElement('div');
+div.className = 'gal-item';
+div.dataset.gcat = 'conceptions';
+const img = document.createElement('img');
+img.src = url;
+img.className = 'gal-thumb';
+img.alt = name;
+const overlay = document.createElement('div');
+overlay.className = 'gal-overlay';
+overlay.textContent = '■';
+const info = document.createElement('div');
+info.className = 'gal-info';
++ '<div class="gal-title">' + name + '</div>'
++ '<div class="gal-desc">Ajoute par moi</div>';
+div.appendChild(img);
+div.appendChild(overlay);
+div.appendChild(info);
+img.onclick = (e) => {
+e.stopPropagation();
+      const lbContent = document.getElementById('lightbox-content');
+lbContent.innerHTML = '';
+const bigImg = document.createElement('img');
+bigImg.src = url;
+bigImg.style = 'max-width:100%;max-height:70vh;border-radius:8px;';
+lbContent.appendChild(bigImg);
+document.getElementById('lb-title').textContent = name;
+document.getElementById('lb-desc').textContent = 'Photo ajoutee';
+document.getElementById('lightbox').classList.add('open');
+};
+grid.insertBefore(div, zone);
+}
+    function filterCards(cat, btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#articlesGrid .card').forEach(card => {
+        const show = cat === 'tous' || card.dataset.cat === cat;
+        card.style.display = show ? 'flex' : 'none';
+      });
+    }
+
+    function switchCalc(id, btn) {
+      document.querySelectorAll('.calc-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.calc-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('calc-' + id).classList.add('active');
+    }
+
+    function calcBeton() {
+      const fck = parseFloat(document.getElementById('beton-classe').value);
+      const gc  = parseFloat(document.getElementById('beton-gamma').value);
+      const fcd = (0.85 * fck / gc).toFixed(2);
+      document.getElementById('val-beton').textContent = fcd;
+      document.getElementById('res-beton').classList.add('show');
+    }
+
+    function calcCharge() {
+      const G = parseFloat(document.getElementById('charge-g').value) || 0;
+      const Q = parseFloat(document.getElementById('charge-q').value) || 0;
+      const S = parseFloat(document.getElementById('charge-s').value) || 0;
+      const Pd = (1.35 * G + 1.5 * Q).toFixed(2);
+      const Ftot = (Pd * S).toFixed(1);
+      document.getElementById('val-charge-m2').textContent = Pd;
+      document.getElementById('val-charge-tot').textContent = Ftot;
+      document.getElementById('res-charge').classList.add('show');
+    }
+
+    function calcPente() {
+      const pct  = parseFloat(document.getElementById('pente-pct').value) || 0;
+      const larg = parseFloat(document.getElementById('pente-larg').value) || 0;
+      const deg  = (Math.atan(pct / 100) * 180 / Math.PI).toFixed(1);
+      const haut = (pct / 100 * larg / 2).toFixed(2);
+      document.getElementById('val-deg').textContent = deg;
+      document.getElementById('val-haut').textContent = haut;
+      document.getElementById('res-pente').classList.add('show');
+    }
+
+    function submitForm() {
+      const prenom  = document.getElementById('f-prenom').value.trim();
+      const email   = document.getElementById('f-email').value.trim();
+      const message = document.getElementById('f-message').value.trim();
+      if (!prenom || !email || !message) {
+        alert('Veuillez remplir au moins le prénom, l\'email et le message.');
+        return;
+      }
+      document.getElementById('form-fields').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
